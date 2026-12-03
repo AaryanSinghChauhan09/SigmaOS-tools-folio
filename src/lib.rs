@@ -1,6 +1,6 @@
 //! SigmaOS tools-folio component.
 //!
-//! Rust implementation of `omacom/folio`: Omarchy's keyboard-first file
+//! Rust implementation of `AaryanSinghChauhan09/folio`: SigmaOS's keyboard-first file
 //! manager (QML/Quickshell upstream).
 //!
 //! This port implements the file-browser domain model the UI binds to:

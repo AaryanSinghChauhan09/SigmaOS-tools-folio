@@ -3,8 +3,8 @@ name = "SigmaOS-tools-folio"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools folio - Fast native file manager (omacom/folio parity)"
-upstream = ["https://github.com/omacom/folio"]
+description = "SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity)"
+upstream = ["https://github.com/AaryanSinghChauhan09/folio"]
 
 [contract]
 provides = ["file-browser-model", "nav-history", "places"]
