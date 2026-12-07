@@ -115,14 +115,13 @@ impl Browser {
                 });
             }
             SortMode::Name => {
-                self.entries
-                    .sort_by(|a, b| natural_key(&a.name).cmp(&natural_key(&b.name)));
+                self.entries.sort_by_cached_key(|e| natural_key(&e.name));
             }
             SortMode::Modified => {
-                self.entries.sort_by(|a, b| b.modified.cmp(&a.modified));
+                self.entries.sort_by_key(|e| std::cmp::Reverse(e.modified));
             }
             SortMode::Size => {
-                self.entries.sort_by(|a, b| b.size.cmp(&a.size));
+                self.entries.sort_by_key(|e| std::cmp::Reverse(e.size));
             }
         }
     }
@@ -139,14 +138,14 @@ impl Browser {
                 entry.name
             )));
         }
-        self.open_at(&entry.path.clone())?;
+        self.open_at(entry.path.clone())?;
         Ok(())
     }
 
     /// Navigate to parent directory.
     pub fn parent(&mut self) -> Result<(), FolioError> {
-        if let Some(p) = self.current_dir.parent() {
-            self.open_at(p.to_path_buf())?;
+        if let Some(p) = self.current_dir.parent().map(std::path::Path::to_path_buf) {
+            self.open_at(p)?;
         }
         Ok(())
     }
