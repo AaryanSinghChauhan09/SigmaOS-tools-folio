@@ -22,5 +22,5 @@ pub use browser::{Browser, SortMode};
 pub use entry::{Entry, EntryKind};
 pub use error::FolioError;
 pub use history::History;
-pub use places::{Places, default_places};
-pub use tui::{TuiOpts, handle_key, render_browser};
+pub use places::{default_places, Places};
+pub use tui::{handle_key, render_browser, TuiOpts};

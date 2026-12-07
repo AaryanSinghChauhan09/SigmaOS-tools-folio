@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use crate::entry::{Entry, EntryKind, natural_key};
+use crate::entry::{natural_key, Entry, EntryKind};
 use crate::history::History;
 use crate::FolioError;
 
@@ -87,7 +87,11 @@ impl Browser {
                 name,
                 path: e.path(),
                 kind,
-                size: if kind == EntryKind::File { meta.len() } else { 0 },
+                size: if kind == EntryKind::File {
+                    meta.len()
+                } else {
+                    0
+                },
                 modified,
             });
         }
@@ -106,11 +110,13 @@ impl Browser {
                 self.entries.sort_by(|a, b| {
                     let da = (a.kind != EntryKind::Directory) as u8;
                     let db = (b.kind != EntryKind::Directory) as u8;
-                    da.cmp(&db).then_with(|| natural_key(&a.name).cmp(&natural_key(&b.name)))
+                    da.cmp(&db)
+                        .then_with(|| natural_key(&a.name).cmp(&natural_key(&b.name)))
                 });
             }
             SortMode::Name => {
-                self.entries.sort_by(|a, b| natural_key(&a.name).cmp(&natural_key(&b.name)));
+                self.entries
+                    .sort_by(|a, b| natural_key(&a.name).cmp(&natural_key(&b.name)));
             }
             SortMode::Modified => {
                 self.entries.sort_by(|a, b| b.modified.cmp(&a.modified));
@@ -123,11 +129,15 @@ impl Browser {
 
     /// Navigate into a directory entry (by index).
     pub fn enter(&mut self, index: usize) -> Result<(), FolioError> {
-        let entry = self.entries.get(index).ok_or_else(|| {
-            FolioError::Navigation(format!("no entry at index {index}"))
-        })?;
+        let entry = self
+            .entries
+            .get(index)
+            .ok_or_else(|| FolioError::Navigation(format!("no entry at index {index}")))?;
         if entry.kind != EntryKind::Directory {
-            return Err(FolioError::Navigation(format!("{} is not a directory", entry.name)));
+            return Err(FolioError::Navigation(format!(
+                "{} is not a directory",
+                entry.name
+            )));
         }
         self.open_at(&entry.path.clone())?;
         Ok(())
@@ -181,7 +191,11 @@ impl Browser {
 
     /// Select entry by index (keyboard navigation).
     pub fn select(&mut self, index: usize) {
-        self.selected = if index < self.entries.len() { Some(index) } else { None };
+        self.selected = if index < self.entries.len() {
+            Some(index)
+        } else {
+            None
+        };
     }
 
     /// Move selection up/down (wraps).
@@ -196,7 +210,9 @@ impl Browser {
 
     /// Currently selected entry path.
     pub fn selected_path(&self) -> Option<&Path> {
-        self.selected.and_then(|i| self.entries.get(i)).map(|e| e.path.as_path())
+        self.selected
+            .and_then(|i| self.entries.get(i))
+            .map(|e| e.path.as_path())
     }
 
     /// Path of entry at index.

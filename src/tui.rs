@@ -20,7 +20,11 @@ pub struct TuiOpts {
 
 impl Default for TuiOpts {
     fn default() -> Self {
-        Self { width: 80, height: 24, color: true }
+        Self {
+            width: 80,
+            height: 24,
+            color: true,
+        }
     }
 }
 
@@ -65,16 +69,26 @@ fn path_bar(browser: &Browser, opts: &TuiOpts) -> String {
 fn render_entry(e: &Entry, selected: bool, opts: &TuiOpts) -> String {
     let (icon, color) = match e.kind {
         EntryKind::Directory => ("📁", "\x1b[34m"), // blue
-        EntryKind::File => ("📄", "\x1b[37m"),     // white
-        EntryKind::Symlink => ("🔗", "\x1b[36m"),  // cyan
+        EntryKind::File => ("📄", "\x1b[37m"),      // white
+        EntryKind::Symlink => ("🔗", "\x1b[36m"),   // cyan
     };
-    let name = if e.name == ".." { "..".to_string() } else { e.name.clone() };
+    let name = if e.name == ".." {
+        "..".to_string()
+    } else {
+        e.name.clone()
+    };
     let size = if e.kind == EntryKind::File {
         format!(" {:>10}", human_size(e.size))
     } else {
         String::new()
     };
-    let row = format!(" {} {}{}{}", icon, name, size, " ".repeat(opts.width.saturating_sub(20)));
+    let row = format!(
+        " {} {}{}{}",
+        icon,
+        name,
+        size,
+        " ".repeat(opts.width.saturating_sub(20))
+    );
     if selected {
         if opts.color {
             format!("\x1b[7m{}\x1b[0m", row)
@@ -118,11 +132,17 @@ fn human_size(bytes: u64) -> String {
 /// Handle a key event for the browser (returns true if handled).
 pub fn handle_key(browser: &mut Browser, key: &str) -> bool {
     match key {
-        "j" | "down" => { browser.move_selection(1); true }
-        "k" | "up" => { browser.move_selection(-1); true }
-        "enter" => { browser.enter(browser.selected.unwrap_or(0)).is_ok() }
-        "backspace" | "h" => { browser.parent().is_ok() }
-        "l" | "right" => { browser.back().is_ok() }
+        "j" | "down" => {
+            browser.move_selection(1);
+            true
+        }
+        "k" | "up" => {
+            browser.move_selection(-1);
+            true
+        }
+        "enter" => browser.enter(browser.selected.unwrap_or(0)).is_ok(),
+        "backspace" | "h" => browser.parent().is_ok(),
+        "l" | "right" => browser.back().is_ok(),
         _ => false,
     }
 }
@@ -137,8 +157,20 @@ mod tests {
         Browser {
             current_dir: PathBuf::from("/tmp"),
             entries: vec![
-                Entry { name: "dir".into(), path: PathBuf::from("/tmp/dir"), kind: EntryKind::Directory, size: 0, modified: 0 },
-                Entry { name: "file.txt".into(), path: PathBuf::from("/tmp/file.txt"), kind: EntryKind::File, size: 2048, modified: 0 },
+                Entry {
+                    name: "dir".into(),
+                    path: PathBuf::from("/tmp/dir"),
+                    kind: EntryKind::Directory,
+                    size: 0,
+                    modified: 0,
+                },
+                Entry {
+                    name: "file.txt".into(),
+                    path: PathBuf::from("/tmp/file.txt"),
+                    kind: EntryKind::File,
+                    size: 2048,
+                    modified: 0,
+                },
             ],
             selected: Some(0),
             filter: String::new(),

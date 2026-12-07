@@ -1,7 +1,6 @@
 //! Integration tests for sigmaos-tools-folio.
 
-use sigmaos_tools_folio::{Browser, History, default_places};
-
+use sigmaos_tools_folio::{default_places, Browser, History};
 
 fn fixture() -> tempfile::TempDir {
     let d = tempfile::tempdir().unwrap();
@@ -30,7 +29,9 @@ fn test_places_default() {
 fn test_history_nav() {
     let d = fixture();
     let mut h = History::new();
-    h.push("/a"); h.push("/b"); h.push("/c");
+    h.push("/a");
+    h.push("/b");
+    h.push("/c");
     assert!(h.can_back());
     assert_eq!(h.back(), Some("/b"));
     assert_eq!(h.forward(), Some("/c"));

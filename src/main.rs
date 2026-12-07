@@ -8,7 +8,9 @@ use sigmaos_tools_folio::{Browser, SortMode};
 fn main() {
     let args: Vec<String> = env::args().collect();
     let dir = args.get(1).map(PathBuf::from).unwrap_or_else(|| {
-        env::var("HOME").map(PathBuf::from).unwrap_or_else(|_| PathBuf::from("/"))
+        env::var("HOME")
+            .map(PathBuf::from)
+            .unwrap_or_else(|_| PathBuf::from("/"))
     });
     let mut browser = match Browser::open(&dir) {
         Ok(b) => b,
@@ -20,7 +22,11 @@ fn main() {
     browser.sort_mode = SortMode::DirsFirst;
     println!("folio — {}", browser.current_dir.display());
     for (i, e) in browser.entries.iter().enumerate() {
-        let marker = if Some(i) == browser.selected { ">" } else { " " };
+        let marker = if Some(i) == browser.selected {
+            ">"
+        } else {
+            " "
+        };
         let kind = match e.kind {
             sigmaos_tools_folio::EntryKind::Directory => "d",
             sigmaos_tools_folio::EntryKind::Symlink => "l",
