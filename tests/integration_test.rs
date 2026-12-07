@@ -27,7 +27,7 @@ fn test_places_default() {
 
 #[test]
 fn test_history_nav() {
-    let d = fixture();
+    let _d = fixture();
     let mut h = History::new();
     h.push("/a");
     h.push("/b");
