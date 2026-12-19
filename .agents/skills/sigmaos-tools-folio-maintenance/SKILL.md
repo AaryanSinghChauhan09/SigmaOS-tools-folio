@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tools-folio-maintenance
-description: Maintain SigmaOS-tools-folio (system): SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity)
+description: "Maintain SigmaOS-tools-folio (system): SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity)"
 ---
 
 # SigmaOS-tools-folio Maintenance & Parity Skill
