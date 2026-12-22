@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** `file-browser-model`, `nav-history`, `places`
+- **Provides:** file-browser-model, nav-history, places
 - **Depends on:** —
 
 ## What's next
