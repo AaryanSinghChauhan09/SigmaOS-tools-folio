@@ -4,7 +4,7 @@ SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parit
 
 ## Component contract
 
-- **Provides:** file-browser-model, nav-history, places
+- **Provides:** `file-browser-model`, `nav-history`, `places`
 - **Maturity:** Implemented
 - **Language:** rust
 
