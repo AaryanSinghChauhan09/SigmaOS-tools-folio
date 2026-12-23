@@ -1,6 +1,6 @@
 # SigmaOS-tools-folio
 
-- **Description:** SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity)
+- **Description:** Fast native file manager (AaryanSinghChauhan09/folio parity)
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 8 source file(s), ~799 non-empty LOC
 - **Tests:** `tests/` present

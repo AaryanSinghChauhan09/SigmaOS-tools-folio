@@ -3,7 +3,7 @@ name = "sigmaos-tools-folio"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity)"
+description = "Fast native file manager (AaryanSinghChauhan09/folio parity)"
 
 [lib]
 name = "sigmaos_tools_folio"

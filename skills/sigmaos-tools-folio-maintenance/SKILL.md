@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-tools-folio` code, tests, manifests, 
 |-------|-------|
 | **Name** | `SigmaOS-tools-folio` |
 | **Kebab** | `tools-folio` |
-| **Description** | SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity) |
+| **Description** | Fast native file manager (AaryanSinghChauhan09/folio parity) |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | Utilities |

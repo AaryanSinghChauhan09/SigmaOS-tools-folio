@@ -3,7 +3,7 @@ name = "SigmaOS-tools-folio"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity)"
+description = "Fast native file manager (AaryanSinghChauhan09/folio parity)"
 license = "GPL-3.0-or-later"
 upstream = ["https://github.com/AaryanSinghChauhan09/folio"]
 

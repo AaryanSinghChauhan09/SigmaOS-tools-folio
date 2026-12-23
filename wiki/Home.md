@@ -1,10 +1,10 @@
 # SigmaOS-tools-folio
 
-SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity)
+Fast native file manager (AaryanSinghChauhan09/folio parity)
 
 ## Overview
 
-`SigmaOS-tools-folio` — SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity). It follows the fleet-wide
+`SigmaOS-tools-folio` — Fast native file manager (AaryanSinghChauhan09/folio parity). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 

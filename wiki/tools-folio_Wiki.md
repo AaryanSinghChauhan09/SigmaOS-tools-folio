@@ -1,6 +1,6 @@
 # SigmaOS-tools-folio Component Wiki
 
-SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity)
+Fast native file manager (AaryanSinghChauhan09/folio parity)
 
 ## Component contract
 
