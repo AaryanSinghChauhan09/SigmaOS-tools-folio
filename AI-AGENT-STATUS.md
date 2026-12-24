@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-tools-folio
-- **Description:** SigmaOS Tools folio - Fast native file manager (AaryanSinghChauhan09/folio parity)
+- **Description:** Fast native file manager (AaryanSinghChauhan09/folio parity)
 - **Implementation:** Rust — 9 source file(s), ~837 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** fix: define root before repo_of so check resolves deps under set -u (2026-12-22)
-- **Working tree:** clean
+- **Last commit:** docs: normalize tools component description (2026-12-23)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
