@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Fast native file manager (AaryanSinghChauhan09/folio parity)
- Fast native file manager (AaryanSinghChauhan09/folio parity)
+ SigmaOS component: Fast native file manager (AaryanSinghChauhan09/folio parity)
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
