@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! folio — file manager for SigmaOS (CLI front-end over the browser model).
 
 use std::env;
