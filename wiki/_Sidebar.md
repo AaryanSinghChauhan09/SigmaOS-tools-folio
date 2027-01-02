@@ -1,6 +1,7 @@
 ## SigmaOS-tools-folio
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-tools-folio — Development Plan
 - [tools-folio_Wiki](tools-folio_Wiki.md) — SigmaOS-tools-folio Component Wiki
 
 ## Fleet
